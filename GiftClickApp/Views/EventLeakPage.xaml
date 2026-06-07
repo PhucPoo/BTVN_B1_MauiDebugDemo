@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiDebugDemo.Views.EventLeakPage"
+             Title="Event Leak Demo">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Frame BackgroundColor="#FFF8E1" CornerRadius="8" Padding="12">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="❌ Event Leak Demo" FontAttributes="Bold" FontSize="16"/>
+                    <Label Text="Subscribe event của singleton nhưng không unsubscribe → đối tượng bị giữ, gây memory leak."
+                           FontSize="13" TextColor="Gray"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="#F8F8F8" CornerRadius="8" Padding="14">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Leaky subscribers:" FontSize="13" TextColor="Gray"/>
+                    <Label Text="{Binding LeakyCountText}" FontSize="16" FontAttributes="Bold"/>
+                    <Label Text="Fixed subscriber status:" FontSize="13" TextColor="Gray" Margin="0,8,0,0"/>
+                    <Label Text="{Binding FixedStatusText}" FontSize="14"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="➕ Create leaky subscriber (will leak)" Command="{Binding CreateLeakySubscriberCommand}"
+                    BackgroundColor="#FFB86B" TextColor="Black" CornerRadius="8"/>
+
+            <Button Text="✅ Create fixed subscriber (implements IDisposable)" Command="{Binding CreateFixedSubscriberCommand}"
+                    BackgroundColor="#22AA66" TextColor="White" CornerRadius="8"/>
+
+            <Button Text="📣 Trigger event" Command="{Binding TriggerEventCommand}"
+                    BackgroundColor="#3B82F6" TextColor="White" CornerRadius="8"/>
+
+            <Frame BackgroundColor="#F0FFF4" BorderColor="#6BCB8B" CornerRadius="8" Padding="12" Margin="0,8,0,0">
+                <Label Text="💡 Demo: tạo subscriber leaky thì GC không dọn được (Singleton giữ strong reference). Fixed subscriber unsubscribe hoặc dùng weak event để tránh leak."
+                       FontSize="13" TextColor="#1A6B3A"/>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

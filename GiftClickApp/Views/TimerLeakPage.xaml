@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiDebugDemo.Views.TimerLeakPage"
+             Title="Timer Leak / Fixed Timer Demo">
+	<ScrollView>
+		<VerticalStackLayout Padding="20" Spacing="12">
+
+			<Frame BackgroundColor="#FFF8E1" CornerRadius="8" Padding="12">
+				<VerticalStackLayout Spacing="6">
+					<Label Text="Timer lifecycle demo" FontAttributes="Bold" FontSize="16"/>
+					<Label Text="This page shows a fixed timer example. The leaky variant is in LeakyTimerPage (VM starts a timer and never stops)."
+                           FontSize="13" TextColor="Gray"/>
+				</VerticalStackLayout>
+			</Frame>
+
+			<Frame BackgroundColor="#F8F8F8" CornerRadius="8" Padding="14">
+				<VerticalStackLayout Spacing="8">
+					<Label Text="Status:" FontSize="13" TextColor="Gray"/>
+					<!-- Named controls required by TimerLeakPage.xaml.cs -->
+					<Label x:Name="TimerStatusLabel" Text="Waiting..." FontSize="16" FontAttributes="Bold"/>
+					<Label x:Name="TickCountLabel" Text="Tick count: 0" FontSize="14"/>
+					<Label x:Name="LastTickLabel" Text="Last: --:--:--" FontSize="12" TextColor="Gray"/>
+				</VerticalStackLayout>
+			</Frame>
+
+			<HorizontalStackLayout Spacing="10" Margin="0,8,0,0">
+				<Button Text="⏹ Stop Timer" Clicked="OnStopTimerClicked"
+                        BackgroundColor="#FF6B6B" TextColor="White" CornerRadius="8"/>
+				<!-- Timer is started in OnAppearing -->
+			</HorizontalStackLayout>
+
+			<Frame BackgroundColor="#F0FFF4" BorderColor="#6BCB8B" CornerRadius="8" Padding="12" Margin="0,8,0,0">
+				<Label Text="Start/stop timer is managed in code-behind (OnAppearing / OnDisappearing / StopTimer)."
+                       FontSize="13" TextColor="#1A6B3A"/>
+			</Frame>
+
+		</VerticalStackLayout>
+	</ScrollView>
+</ContentPage>

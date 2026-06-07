@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiDebugDemo.Views.MainPage"
+             Title="MAUI Debug Demo">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+            <Label Text="🎁 MAUI Debug Challenges"
+                   FontSize="24" FontAttributes="Bold"
+                   HorizontalTextAlignment="Center" Margin="0,10,0,6"/>
+
+            <Label Text="Nhấn vào từng chủ đề để xem demo lỗi và cách fix"
+                   FontSize="14" TextColor="Gray"
+                   HorizontalTextAlignment="Center" Margin="0,0,0,20"/>
+
+            <Frame BackgroundColor="#FFF3F3" BorderColor="#FFB3B3" CornerRadius="12" Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="💥  1. Crash khi cập nhật UI" FontSize="17" FontAttributes="Bold"/>
+                    <Label Text="Cập nhật UI từ background thread → crash" FontSize="13" TextColor="Gray"/>
+                    <Button Text="Xem Demo →" Clicked="OnThreadCrashClicked"
+                            BackgroundColor="#FF6B6B" TextColor="White" CornerRadius="8"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="#FFF3F3" BorderColor="#FFB3B3" CornerRadius="12" Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="🧊  2. UI Freeze" FontSize="17" FontAttributes="Bold"/>
+                    <Label Text="Tác vụ nặng trên UI thread → giao diện đơ" FontSize="13" TextColor="Gray"/>
+                    <Button Text="Xem Demo →" Clicked="OnUIFreezeClicked"
+                            BackgroundColor="#FF6B6B" TextColor="White" CornerRadius="8"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="#FFFBF0" BorderColor="#FFD88A" CornerRadius="12" Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="⚡  3. Race Condition" FontSize="17" FontAttributes="Bold"/>
+                    <Label Text="Nhiều Task cùng cập nhật biến chung → dữ liệu sai" FontSize="13" TextColor="Gray"/>
+                    <Button Text="Xem Demo →" Clicked="OnRaceConditionClicked"
+                            BackgroundColor="#F5A623" TextColor="White" CornerRadius="8"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="#F0F8FF" BorderColor="#B3D4FF" CornerRadius="12" Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="📡  4. Memory Leak – Event" FontSize="17" FontAttributes="Bold"/>
+                    <Label Text="Subscribe không unsubscribe → page không được GC" FontSize="13" TextColor="Gray"/>
+                    <Button Text="Xem Demo →" Clicked="OnEventLeakClicked"
+                            BackgroundColor="#4A90D9" TextColor="White" CornerRadius="8"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="#F0F8FF" BorderColor="#B3D4FF" CornerRadius="12" Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="⏱️  5. Memory Leak – Timer" FontSize="17" FontAttributes="Bold"/>
+                    <Label Text="Timer chạy mãi sau khi page đóng → leak" FontSize="13" TextColor="Gray"/>
+                    <Button Text="Xem Demo →" Clicked="OnTimerLeakClicked"
+                            BackgroundColor="#4A90D9" TextColor="White" CornerRadius="8"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="#F0F8FF" BorderColor="#B3D4FF" CornerRadius="12" Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="🔒  6. Memory Leak – Singleton" FontSize="17" FontAttributes="Bold"/>
+                    <Label Text="Singleton giữ reference → ViewModel không được GC" FontSize="13" TextColor="Gray"/>
+                    <Button Text="Xem Demo →" Clicked="OnSingletonLeakClicked"
+                            BackgroundColor="#4A90D9" TextColor="White" CornerRadius="8"/>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

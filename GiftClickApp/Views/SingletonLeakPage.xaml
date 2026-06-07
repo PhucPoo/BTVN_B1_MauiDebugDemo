@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiDebugDemo.Views.SingletonLeakPage"
+             Title="Singleton Leak Demo">
+    <VerticalStackLayout Padding="20" Spacing="12">
+        <Button Text="Create Leaky VM" Command="{Binding CreateLeakyVmCommand}" />
+        <Label Text="{Binding LeakyCountText}" />
+
+        <Button Text="Create Fixed VM" Command="{Binding CreateFixedVmCommand}" />
+        <Label Text="{Binding FixedStatusText}" />
+
+        <Button Text="Trigger Event" Command="{Binding TriggerEventCommand}" />
+    </VerticalStackLayout>
+</ContentPage>

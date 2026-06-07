@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiDebugDemo.Views.ThreadCrashPage"
+             Title="1. Thread Crash Demo">
+	<ScrollView>
+		<VerticalStackLayout Padding="20" Spacing="16">
+
+			<!-- Info box -->
+			<Frame BackgroundColor="#FFF3F3" BorderColor="#FFB3B3" CornerRadius="10" Padding="14">
+				<VerticalStackLayout Spacing="4">
+					<Label Text="💥 Crash khi cập nhật UI" FontSize="17" FontAttributes="Bold"/>
+					<Label Text="Chỉ UI thread được phép cập nhật giao diện. Background thread làm điều này → crash."
+                           FontSize="13" TextColor="#666"/>
+				</VerticalStackLayout>
+			</Frame>
+
+			<!-- Status display (bound to VM) -->
+			<Frame BackgroundColor="#F8F8F8" BorderColor="#E0E0E0" CornerRadius="8" Padding="14">
+				<VerticalStackLayout Spacing="8">
+					<Label Text="Trạng thái:" FontSize="13" TextColor="Gray"/>
+					<Label Text="{Binding StatusText}" FontSize="16" FontAttributes="Bold"/>
+					<ActivityIndicator IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}"/>
+				</VerticalStackLayout>
+			</Frame>
+
+			<!-- BUG demo -->
+			<Label Text="❌  Code bị lỗi" FontSize="15" FontAttributes="Bold" TextColor="#CC3333"/>
+			<Frame BackgroundColor="#1E1E2E" CornerRadius="8" Padding="14">
+				<Label FontFamily="Courier New" FontSize="12" TextColor="#CDD6F4">
+					<Label.FormattedText>
+						<FormattedString>
+							<Span Text="await Task.Run(() =>&#10;{&#10;    Thread.Sleep(2000);&#10;    // CRASH! Đang ở background thread&#10;    StatusLabel.Text = " TextColor="#CDD6F4"/>
+							<Span Text='"Xong!"' TextColor="#A6E3A1"/>
+							<Span Text=";&#10;});" TextColor="#CDD6F4"/>
+						</FormattedString>
+					</Label.FormattedText>
+				</Label>
+			</Frame>
+			<Button Text="🐛 Chạy code bị lỗi (sẽ crash)" Command="{Binding BugDemoCommand}"
+                    BackgroundColor="#FF6B6B" TextColor="White" CornerRadius="8"/>
+
+			<BoxView HeightRequest="1" Color="#E0E0E0" Margin="0,8"/>
+
+			<!-- FIX demo -->
+			<Label Text="✅  Code đã fix" FontSize="15" FontAttributes="Bold" TextColor="#22AA66"/>
+			<Frame BackgroundColor="#1E1E2E" CornerRadius="8" Padding="14">
+				<Label FontFamily="Courier New" FontSize="12" TextColor="#CDD6F4">
+					<Label.FormattedText>
+						<FormattedString>
+							<Span Text="await Task.Run(() =>&#10;{&#10;    Thread.Sleep(2000);&#10;    " TextColor="#CDD6F4"/>
+							<Span Text="MainThread" TextColor="#89DCEB"/>
+							<Span Text=".BeginInvokeOnMainThread(() =>&#10;    {&#10;        StatusLabel.Text = " TextColor="#CDD6F4"/>
+							<Span Text='"Xong!"' TextColor="#A6E3A1"/>
+							<Span Text=";&#10;    });&#10;});" TextColor="#CDD6F4"/>
+						</FormattedString>
+					</Label.FormattedText>
+				</Label>
+			</Frame>
+			<Button Text="✅ Chạy code đã fix" Command="{Binding FixDemoCommand}"
+                    BackgroundColor="#22AA66" TextColor="White" CornerRadius="8"/>
+
+			<Button Text="✅ Fix bằng Dispatcher" Command="{Binding FixWithDispatcherCommand}"
+                    BackgroundColor="#22AA66" TextColor="White" CornerRadius="8"/>
+
+			<Frame BackgroundColor="#F0FFF4" BorderColor="#6BCB8B" CornerRadius="8" Padding="12">
+				<Label Text="💡 Giải thích: MainThread.BeginInvokeOnMainThread() marshal code về UI thread. Với async/await, sau mỗi await code tự trở về SynchronizationContext ban đầu (UI thread) — nên đây là cách tự nhiên nhất."
+                       FontSize="13" TextColor="#1A6B3A"/>
+			</Frame>
+
+		</VerticalStackLayout>
+	</ScrollView>
+</ContentPage>

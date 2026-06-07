@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiDebugDemo.Views.RaceConditionPage"
+             Title="Race Condition Demo">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Frame BackgroundColor="#FFF8E1" CornerRadius="8" Padding="12">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="⚠️ Race Condition Demo" FontAttributes="Bold" FontSize="16"/>
+                    <Label Text="Chạy 1000 task cùng lúc cập nhật biến dùng chung mà không đồng bộ → mất update. Các fix: Interlocked và SemaphoreSlim."
+                           FontSize="13" TextColor="Gray"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- BUG demo -->
+            <Frame BackgroundColor="#1E1E2E" CornerRadius="8" Padding="12">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="❌ Unsafe (race condition)" FontSize="14" TextColor="#FFB3B3" FontAttributes="Bold"/>
+                    <Label x:Name="BugResultLabel" Text="Chưa chạy" FontSize="14" TextColor="#FFF"/>
+                    <Button x:Name="BugBtn" Text="🐛 Chạy unsafe counter" Clicked="OnBugDemoClicked"
+                            BackgroundColor="#FF6B6B" TextColor="White" CornerRadius="8"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- FIX 1: Interlocked -->
+            <Frame BackgroundColor="#1E1E2E" CornerRadius="8" Padding="12">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="✅ Fix 1: Interlocked.Increment" FontSize="14" TextColor="#A6F3C5" FontAttributes="Bold"/>
+                    <Label x:Name="Fix1ResultLabel" Text="Chưa chạy" FontSize="14" TextColor="#FFF"/>
+                    <Button x:Name="Fix1Btn" Text="✅ Chạy Interlocked" Clicked="OnFixInterlockedClicked"
+                            BackgroundColor="#22AA66" TextColor="White" CornerRadius="8"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- FIX 2: SemaphoreSlim -->
+            <Frame BackgroundColor="#1E1E2E" CornerRadius="8" Padding="12">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="✅ Fix 2: SemaphoreSlim" FontSize="14" TextColor="#A6F3C5" FontAttributes="Bold"/>
+                    <Label x:Name="Fix2ResultLabel" Text="Chưa chạy" FontSize="14" TextColor="#FFF"/>
+                    <Button x:Name="Fix2Btn" Text="✅ Chạy SemaphoreSlim" Clicked="OnFixSemaphoreClicked"
+                            BackgroundColor="#22AA66" TextColor="White" CornerRadius="8"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="#F0FFF4" BorderColor="#6BCB8B" CornerRadius="8" Padding="12">
+                <Label Text="Ghi chú: các Button gọi hàm trong code-behind; kết quả được hiển thị trong Label tương ứng."
+                       FontSize="13" TextColor="#1A6B3A"/>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

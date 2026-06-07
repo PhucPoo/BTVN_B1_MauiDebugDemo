@@ -1,0 +1,14 @@
+.bin
+.obj
+.vs
+*.user
+*.suo
+*.cache
+*.log
+*.pdb
+*.db
+*.bak
+*.tmp
+*.vspscc
+*.vssscc
+/
