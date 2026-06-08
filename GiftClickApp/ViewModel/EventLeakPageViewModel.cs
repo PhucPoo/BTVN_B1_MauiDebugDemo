@@ -38,7 +38,7 @@ public class EventLeakPageViewModel : INotifyPropertyChanged
 
     private void OnCreateLeakySubscriber()
     {
-        // Intentionally create object that subscribes but never unsubscribes
+        // Đăng ký một đối tượng LeakyEventSubscriber mới mà không hủy đăng ký, dẫn đến rò rỉ bộ nhớ    
         _ = new LeakyEventSubscriber();
         LeakyCountText = $"Subscribers: {AppStateService.Instance.SubscriberCount}";
         GC.Collect();
@@ -67,7 +67,7 @@ public class EventLeakPageViewModel : INotifyPropertyChanged
     }
 }
 
-// Leaky subscriber: subscribes to singleton event and never unsubscribes
+// Người đăng ký sự kiện rò rỉ: không hủy đăng ký, dẫn đến rò rỉ bộ nhớ
 public class LeakyEventSubscriber
 {
     private static int _count = 0;
@@ -95,7 +95,7 @@ public class LeakyEventSubscriber
     }
 }
 
-// Fixed subscriber: unsubscribes on Dispose
+// Người đăng ký sự kiện cố định: hủy đăng ký trong Dispose, cho phép thu gom rác đúng cách
 public class FixedEventSubscriber : IDisposable
 {
     private static int _count = 0;

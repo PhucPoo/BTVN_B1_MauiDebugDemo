@@ -5,7 +5,6 @@ using System.Windows.Input;
 
 namespace MauiDebugDemo.ViewModels;
 
-// Page ViewModel (exposes text + Commands)
 public class SingletonLeakPageViewModel : INotifyPropertyChanged
 {
     private string _leakyCountText = "Subscribers: 0";

@@ -1,16 +1,10 @@
 ﻿namespace MauiDebugDemo.ViewModels;
-
-// ViewModel / worker for RaceConditionPage.
-// Contains the three demo implementations (unsafe, Interlocked, SemaphoreSlim).
 public class RaceConditionPageViewModel
 {
-    // Biến dùng chung, không được bảo vệ
     private int _unsafeCounter = 0;
 
-    // Biến được bảo vệ bằng Interlocked
     private int _safeCounter = 0;
 
-    // SemaphoreSlim cho critical section phức tạp hơn
     private readonly SemaphoreSlim _semaphore = new SemaphoreSlim(1, 1);
     private int _semaphoreCounter = 0;
 

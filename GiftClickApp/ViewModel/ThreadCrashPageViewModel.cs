@@ -41,10 +41,10 @@ public class ThreadCrashPageViewModel : INotifyPropertyChanged
 
         await Task.Run(() =>
         {
-            Thread.Sleep(2000); // simulate heavy work
+            Thread.Sleep(2000);
 
             // ❌ BUG: updating properties from background thread.
-            // Raising PropertyChanged from background can cause UI thread exceptions.
+            // kích hoạt crash khi chạy trên Android/iOS do vi phạm quy tắc UI thread.
             StatusText = "Xong! (sẽ crash trước khi đến đây)";
             IsLoading = false;
         });

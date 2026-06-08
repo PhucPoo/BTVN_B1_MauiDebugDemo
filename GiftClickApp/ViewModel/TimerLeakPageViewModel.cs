@@ -24,9 +24,9 @@ public class TimerLeakPageViewModel : INotifyPropertyChanged
         private set => SetProperty(ref _lastTickText, value);
     }
 
-    // NOTE: This VM intentionally starts a timer and does NOT stop it,
-    // to reproduce the leak: System.Threading.Timer holds a reference to the callback
-    // which keeps this VM (and the page BindingContext) alive.
+    // Lưu ý, Máy ảo này cố ý khởi động một bộ hẹn giờ và KHÔNG dừng nó
+    // để tái tạo rò rỉ: System.Threading.Timer giữ một tham chiếu đến callback
+    // điều này giữ cho VM này (và BindingContext của trang) luôn sống.
     public TimerLeakPageViewModel()
     {
         _tickCount = 0;
@@ -39,7 +39,7 @@ public class TimerLeakPageViewModel : INotifyPropertyChanged
         _tickCount++;
         System.Diagnostics.Debug.WriteLine($"[LEAK VM] Tick #{_tickCount} — VM still alive");
 
-        // Marshal to UI thread to update properties (so bindings update safely)
+        // Chuyển đến luồng giao diện người dùng để cập nhật các thuộc tính (để các ràng buộc được cập nhật an toàn)
         MainThread.BeginInvokeOnMainThread(() =>
         {
             TickText = $"Tick #{_tickCount}";

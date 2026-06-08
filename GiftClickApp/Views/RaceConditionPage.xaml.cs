@@ -14,7 +14,7 @@ public partial class RaceConditionPage : ContentPage
 
     private async void OnBugDemoClicked(object sender, EventArgs e)
     {
-        _ = _vm; // keep reference
+        _ = _vm;
         BugResultLabel.Text = "Đang chạy 1000 tasks song song...";
         BugBtn.IsEnabled = false;
 
