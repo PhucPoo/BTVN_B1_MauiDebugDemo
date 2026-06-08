@@ -2,7 +2,6 @@ bin
 obj
 vs
 Platforms
-Resources
 *.user
 *.suo
 *.cache
