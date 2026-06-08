@@ -1,7 +1,6 @@
 bin
 obj
 vs
-Platforms
 *.user
 *.suo
 *.cache
